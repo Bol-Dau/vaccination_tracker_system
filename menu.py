@@ -116,7 +116,41 @@ class UpdateInformationMenu(MenuAttributes):
     def display(self):
         print("Updating information... [placeholder]")
 
+# ---------------------------
+# PATIENT MENU
+# ---------------------------
+class PatientMenu(MenuAttributes):
+    def display(self, username):
+        print(f"\n{self.message}")  # Fancy header
+        print(f"Welcome {username}! Choose what you want to do:")
 
+        while True:
+            print("1. View my information")
+            print("2. View my notifications")
+            print("3. Return to previous menu")
+            print("4. Exit")  # Removed "Go to main menu"
+
+            choice = get_valid_choice(">>> Enter your choice: ", ["1","2","3","4"])
+
+            if choice == "1":
+                mssg = "============================\n  VIEW YOUR INFORMATION MENU        \n============================"
+                from view_information_menu import ViewInformationMenu
+                ViewInformationMenu(mssg).display()
+            elif choice == "2":
+                self.view_notifications()
+            elif choice == "3":
+                EndNavigationMenu().return_to_previous()
+                break
+            elif choice == "4":
+                self.exit_program()
+            else:
+                print("Invalid input. Try again.")
+
+    def view_information(self):
+        print("Displaying patient information... [placeholder]")
+
+    def view_notifications(self):
+        print("Displaying notifications... [placeholder]")
 # ---------------------------
 # MAIN PROGRAM FLOW
 # ---------------------------
